@@ -2,10 +2,8 @@
 
 Search a record (patient info)
 
-```json
+```
 GET record/:curp
-
-NOTE: to retrieve records without matching owner, send this with `*`
 ```
 
 ### Parameters
