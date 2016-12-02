@@ -1,3 +1,61 @@
+## Create
+
+Create a new record (patient) with folio
+
+```
+POST record/third_parties
+```
+
+### Input
+
+| Name | Type | Description |
+|------|------|-------------|
+| name | string | **Required**. Name of the patient. |
+| lastname | string | **Required**. Lastname of the patient. |
+| lastname2 | string | **Required**. Second lastname of the patient. |
+| gender | string | **Required**. The gender for the patient, can be: male or female. |
+| nationality | object | **Required**. The nationality for the patient, must be got from [this catalog](http://rucia.org/js/catalogs/nationality.json). |
+| birthdate | string | **Required**. The birthdate of the patient, must be in format: YYYY-MM-DD. |
+| entity_birth | object | **Required**. The entity birth for the patient, must be got from [this catalog](http://rucia.org/js/catalogs/entities.js). |
+
+### Example
+```json
+{
+	"name": "JUAN",
+	"lastname": "JUAN",
+	"lastname2": "JUAN",
+	"gender": "male",
+	"nationality": {
+		"id": "01",
+		"name": "MEXICANA"
+	},
+	"birthdate": "2016-01-01",
+	"entity_birth": {
+		"id": "01",
+		"name": "AGUASCALIENTES"
+	}
+}
+```
+
+### Response
+
+```json
+Status 200 Ok
+
+{
+  "id": "hsjfjdhdkdkldld",
+  "folio": "JUJJ160117997"
+}
+```
+
+```json
+Status 400 Bad Request
+```
+
+```json
+Status 500 Server Internal Error
+```
+
 ## Search 
 
 Search a record (patient info)
@@ -13,10 +71,9 @@ GET record/:folio
 
 ### Response
 
-```
-Status 200 Ok
-```
 ```json
+Status 200 Ok
+
 {
 	"record": {
 		"suspicion_date": "2015-01-01",
@@ -57,10 +114,10 @@ Status 200 Ok
 }
 ```
 
-```
+```json
 Status 404 Not Found
 ```
 
-```
+```json
 Status 500 Server Internal Error
 ```
