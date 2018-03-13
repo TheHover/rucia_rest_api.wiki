@@ -10,6 +10,7 @@ POST record/third_parties
 
 | Name | Type | Description |
 |------|------|-------------|
+| curp | string | Optional. Curp of the patient. | 
 | name | string | **Required**. Name of the patient. |
 | lastname | string | **Required**. Lastname of the patient. |
 | lastname2 | string | **Required**. Second lastname of the patient. |
